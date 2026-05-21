@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Executive Summary — Sample Output</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --border: #e5e5e5;
+    --accent: #1a1a1a;
+    --bg: #fafaf8;
+    --card: #ffffff;
+    --tag-bg: #f0f0ed;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: var(--ink); }
+
+  .email-shell {
+    max-width: 640px;
+    margin: 40px auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .email-header {
+    background: var(--ink);
+    padding: 32px 40px;
+    color: white;
+  }
+  .email-header .label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+  .email-header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+  .email-header .meta {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+  }
+  .email-header .meta span { display: flex; align-items: center; gap: 5px; }
+
+  .email-body { padding: 0 40px 40px; }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-bottom: 1px solid var(--border);
+    margin: 0 -40px 32px;
+  }
+  .stat-cell {
+    background: var(--card);
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .section { margin-bottom: 32px; }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-head h2 {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .section-head .num {
+    width: 20px;
+    height: 20px;
+    background: var(--ink);
+    color: white;
+    border-radius: 50%;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+  }
+
+  .item {
+    display: flex;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .item:last-child { border-bottom: none; }
+  .item-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink);
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+  .item-dot.urgent { background: #c0392b; }
+  .item-dot.pending { background: #d4a017; }
+  .item-dot.done { background: #27ae60; }
+  .item-body { flex: 1; }
+  .item-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 3px; }
+  .item-detail { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .item-tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--muted);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-top: 5px;
+  }
+
+  .cal-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .cal-item:last-child { border-bottom: none; }
+  .cal-date { text-align: center; }
+  .cal-day { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .cal-num { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--ink); line-height: 1; }
+  .cal-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+  .cal-meta { font-size: 12px; color: var(--muted); }
+
+  .action-list { list-style: none; }
+  .action-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .action-list li:last-child { border-bottom: none; }
+  .action-check {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .priority-badge {
+    font-size: 10px;
+    padding: 1px 7px;
+    border-radius: 2px;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .p-high { background: #fdecea; color: #c0392b; }
+  .p-med { background: #fef9ec; color: #d4a017; }
+  .p-low { background: #edf7ef; color: #27ae60; }
+
+  .email-footer {
+    background: #f5f5f2;
+    border-top: 1px solid var(--border);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-note { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .footer-sig { font-size: 12px; color: var(--muted); text-align: right; }
+  .footer-sig strong { display: block; color: var(--ink); font-weight: 500; font-size: 13px; }
+
+  .demo-banner {
+    background: #1a1a1a;
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    font-size: 12px;
+    padding: 10px;
+    letter-spacing: 0.05em;
+  }
+  .demo-banner strong { color: white; }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+  <strong>Portfolio Demo</strong> — Sample output. Client data has been replaced with dummy content.
+</div>
+
+<div class="email-shell">
+
+  <div class="email-header">
+    <div class="label">Weekly Executive Summary · Auto-generated</div>
+    <h1>Week of May 12–16, 2025</h1>
+    <div class="meta">
+      <span>James Allerton · Meridian Group</span>
+      <span>Delivered: Mon 8:00 AM CST</span>
+      <span>6 action items</span>
+    </div>
+  </div>
+
+  <div class="email-body">
+
+    <div class="stat-row">
+      <div class="stat-cell">
+        <div class="stat-num">47</div>
+        <div class="stat-label">Emails processed</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">9</div>
+        <div class="stat-label">Meetings held</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Open action items</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div class="num">1</div>
+        <h2>Priority inbox items</h2>
+      </div>
+      <div class="item">
+        <div class="item-dot urgent"></div>
+        <div class="item-body">
+          <div class="item-title">Lease renewal — Nashville location</div>
+          <div class="item-detail">Anchor Real Estate sent updated terms. Response requested by May 20. Ryan E. copied.</div>
+          <span class="item-tag">Real Estate</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-dot pending"></div>
+        <div class="item-body">
+          <div class="item-title">Clearview Accounting — Q2 payroll reconciliation</div>
+          <div class="item-detail">Lauren T. flagged a discrepancy across 3 locations. Awaiting corrected figures from ops.</div>
+          <span class="item-tag">Accounting</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-dot done"></div>
+        <div class="item-body">
+          <div class="item-title">ProGas Supply contract renewal — signed</div>
+          <div class="item-detail">Karen D. confirmed execution. Filed to SharePoint under Vendor Contracts.</div>
+          <span class="item-tag">Vendor</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div class="num">2</div>
+        <h2>This week's calendar</h2>
+      </div>
+      <div class="cal-item">
+        <div class="cal-date"><div class="cal-day">Mon</div><div class="cal-num">12</div></div>
+        <div><div class="cal-title">Weekly ops call — Mark P. + Regional Managers</div><div class="cal-meta">9:00 AM · Teams · Recurring</div></div>
+      </div>
+      <div class="cal-item">
+        <div class="cal-date"><div class="cal-day">Tue</div><div class="cal-num">13</div></div>
+        <div><div class="cal-title">Coastal acquisition review — Marcus Q., Jason S.</div><div class="cal-meta">2:00 PM · Zoom · Deal update</div></div>
+      </div>
+      <div class="cal-item">
+        <div class="cal-date"><div class="cal-day">Thu</div><div class="cal-num">15</div></div>
+        <div><div class="cal-title">Janet L. — Henderson & Cross CPA · Tax planning</div><div class="cal-meta">10:30 AM · Phone · Prep docs sent</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div class="num">3</div>
+        <h2>Action items this week</h2>
+      </div>
+      <ul class="action-list">
+        <li><div class="action-check"></div><span style="flex:1">Reply to Anchor Real Estate on Nashville lease terms</span><span class="priority-badge p-high">High</span></li>
+        <li><div class="action-check"></div><span style="flex:1">Follow up with Lauren T. on Q2 payroll discrepancy</span><span class="priority-badge p-high">High</span></li>
+        <li><div class="action-check"></div><span style="flex:1">Confirm Coastal acquisition docs with Marcus Q.</span><span class="priority-badge p-med">Medium</span></li>
+        <li><div class="action-check"></div><span style="flex:1">Send background check batch to screening vendor — 4 pending hires</span><span class="priority-badge p-med">Medium</span></li>
+        <li><div class="action-check"></div><span style="flex:1">File ProGas contract to SharePoint vendor folder</span><span class="priority-badge p-low">Done</span></li>
+        <li><div class="action-check"></div><span style="flex:1">Prep CPA docs for Janet L. call Thursday</span><span class="priority-badge p-low">Low</span></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="email-footer">
+    <div class="footer-note">
+      Auto-generated every Monday at 8:00 AM CST<br>
+      Powered by Zapier · M365 · Claude AI
+    </div>
+    <div class="footer-sig">
+      <strong>Vincent</strong>
+      Executive Assistant · Meridian Group
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
